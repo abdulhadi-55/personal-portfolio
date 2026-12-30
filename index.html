@@ -27,6 +27,53 @@
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* Floating navigation */
+    #navbar {
+      --ink: #25e6eb;
+      --edge: #a36cf0;
+      top: 16px; width: min(94%, 1180px); margin: auto;
+      background: rgba(8, 9, 25, .94);
+      border: 1.5px solid var(--edge); border-radius: 50px;
+    }
+    [data-theme="light"] #navbar { --ink: #00757b; background: rgba(255,255,255,.96); }
+    #navbar .nav-container { padding: 10px clamp(16px, 3vw, 38px); gap: 12px; }
+    #navbar .nav-logo { white-space: nowrap; font-size: clamp(18px,1.8vw,25px); }
+    #navbar .nav-logo-bracket { color: var(--ink); }
+    #navMenu { align-items: center; gap: clamp(16px,3vw,46px); margin-left: auto; }
+    #navbar .nav-actions { margin-left: clamp(0px,1vw,14px); }
+    #navbar :is(.nav-link, summary) { color: var(--text); font: 700 1rem var(--font-display); }
+    #navbar .nav-link::after { background: var(--ink); height: 3px; }
+    #navbar .nav-link:is(:hover,.active), #navbar details:has(.active) summary { color: var(--ink); }
+    #navbar .contact-pill { background: #b383fa; color: #100b21; padding: 10px 24px; border-radius: 40px; }
+    #navbar .contact-pill::after { display:none; }
+    #navbar .contact-pill:is(:hover,.active) { background: #c9a5ff; color: #100b21; }
+    #navbar details { position: relative; }
+    #navbar summary { cursor:pointer; list-style:none; border:1px solid transparent; padding:9px 16px; border-radius:32px; }
+    #navbar summary::-webkit-details-marker { display:none; }
+    #navbar summary::after { content:""; display:inline-block; border:6px solid transparent; border-top-color: currentColor; transform:translateY(4px); margin-left:10px; }
+    #navbar details[open] summary, #navbar summary:hover { background: #965cff21; border-color: #995de36b; }
+    #navbar .more-list { position:absolute; top:100%; right:0; min-width:185px; padding:4px 18px; background:var(--bg-card); border:1px solid var(--edge); border-radius:14px; box-shadow:0 10px 24px var(--shadow); }
+    #navbar .more-list a { display:block; padding:13px 0; }
+    #navbar .more-list a+a { border-top:1px solid #995de354; }
+    #navbar .more-list a::after { display:none; }
+    #themeToggle { width:40px; height:40px; border:none; background:none; color:var(--text); justify-content:center; }
+    #themeToggle svg { width:27px; height:27px; }
+    #themeToggle .moon, [data-theme="light"] #themeToggle .sun { display:none; }
+    [data-theme="light"] #themeToggle .moon { display:block; }
+    #navbar :focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+    @media(max-width:768px) {
+      #navbar { top:10px; }
+      #navbar .nav-container { padding:6px 14px; }
+      #navMenu { position:absolute; top:calc(100% + 8px); display:none; transform:none; align-items:stretch; gap:6px; padding:14px 22px; border:1px solid var(--edge); border-radius:22px; max-height:calc(100dvh - 94px); overflow:auto; }
+      #navMenu.open { display:flex; }
+      #navbar .more-list { position:static; margin-top:5px; box-shadow:none; }
+      #navbar .contact-pill { text-align:center; }
+      #navbar summary { padding-left:0; }
+      #navbar details[open] summary { padding-left:14px; }
+      #navbar .nav-actions { gap:6px; }
+    }
+  </style>
 </head>
 <body>
 
@@ -52,24 +99,31 @@
         <span class="nav-logo-bracket">&lt;</span>Abdul<span class="nav-logo-accent">Hadi</span><span class="nav-logo-bracket">/&gt;</span>
       </a>
 
-      <nav class="nav-menu" id="navMenu">
+      <nav class="nav-menu" id="navMenu" aria-label="Main">
         <a href="#home" class="nav-link active">Home</a>
         <a href="#about" class="nav-link">About</a>
-        <a href="#services" class="nav-link">Services</a>
-        <a href="#portfolio" class="nav-link">Portfolio</a>
-        <a href="#resume" class="nav-link">Resume</a>
-        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#portfolio" class="nav-link">Projects</a>
+        <details id="navMore">
+          <summary>More</summary>
+          <div class="more-list">
+            <a href="#skills" class="nav-link">Skills</a>
+            <a href="#certifications" class="nav-link">Certificates</a>
+            <a href="#services" class="nav-link">Services</a>
+            <a href="#resume" class="nav-link">Resume</a>
+          </div>
+        </details>
+        <a href="#contact" class="nav-link contact-pill">Contact</a>
       </nav>
 
       <div class="nav-actions">
         <!-- Dark / Light mode toggle -->
         <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark and light mode">
-          <span class="theme-icon sun">☀</span>
-          <span class="theme-icon moon">☾</span>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></svg>
         </button>
 
         <!-- Hamburger for mobile -->
-        <button id="hamburger" class="hamburger" aria-label="Open menu">
+        <button id="hamburger" class="hamburger" aria-controls="navMenu" aria-expanded="false" aria-label="Open menu">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -697,5 +751,48 @@
 
   <!-- JavaScript -->
   <script src="script.js?v=contact2"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const bar = document.getElementById('navbar');
+      const menu = document.getElementById('navMenu');
+      const more = document.getElementById('navMore');
+      const toggle = document.getElementById('hamburger');
+      function sync() {
+        const expanded = menu.classList.contains('open');
+        toggle.setAttribute('aria-expanded', String(expanded));
+        toggle.setAttribute('aria-label', expanded ? 'Close menu' : 'Open menu');
+        if (!expanded) more.open = false;
+      }
+      function closeMenu() {
+        more.open = false;
+        menu.classList.remove('open');
+        toggle.classList.remove('active');
+        sync();
+      }
+      toggle.addEventListener('click', () => {
+        sync();
+        if (menu.classList.contains('open')) menu.querySelector('a').focus();
+      });
+      document.addEventListener('click', e => {
+        if (!bar.contains(e.target) || e.target.closest('#navbar a')) closeMenu();
+        else if (!more.contains(e.target)) more.open = false;
+      });
+      document.addEventListener('focusin', e => {
+        if (!bar.contains(e.target)) closeMenu();
+        else if (!more.contains(e.target)) more.open = false;
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key !== 'Escape') return;
+        if (more.open) {
+          more.open = false;
+          more.querySelector('summary').focus();
+        } else if (menu.classList.contains('open')) {
+          closeMenu();
+          toggle.focus();
+        }
+      });
+      matchMedia('(max-width:768px)').addEventListener('change', closeMenu);
+    });
+  </script>
 </body>
 </html>
