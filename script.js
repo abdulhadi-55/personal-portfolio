@@ -252,21 +252,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   })();
 
-  /* -------------------------------------------------------------------
-     11. CONTACT FORM (front-end only demo submission)
-     No backend is connected yet — this simply confirms the message was
-     composed and resets the form. Replace with a real endpoint later.
-     ------------------------------------------------------------------- */
-  (function contactForm() {
+  (function contactDraft() {
     const form = document.getElementById('contactForm');
-    const status = document.getElementById('formStatus');
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      status.textContent = 'Thanks! Your message has been noted — I will reply by email soon.';
-      form.reset();
-
-      setTimeout(() => { status.textContent = ''; }, 5000);
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const fields = new FormData(form);
+      const body = fields.get('message') + '\n\n' + fields.get('name') + '\n' + fields.get('email');
+      const url = 'mailto:iabdulhadi446@gmail.com?subject=' + encodeURIComponent(fields.get('subject')) + '&body=' + encodeURIComponent(body);
+      document.getElementById('draftHelp').textContent = 'Press Send in your email app. If it did not open, copy your message and email ';
+      window.location.href = url;
     });
   })();
 
